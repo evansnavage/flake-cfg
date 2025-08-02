@@ -15,6 +15,7 @@
     # WM
     hyprland
     # Basic
+    alacritty
     vscode-fhs
     git
     firefox
