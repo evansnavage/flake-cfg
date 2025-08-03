@@ -1,5 +1,11 @@
 { inputs, lib, config, pkgs, ... }: {
-  imports = [ ./hardware-configuration.nix ./core.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ./core.nix
+    ./programming.nix
+    ./programs.nix
+    ./audio.nix
+  ];
 
   nixpkgs = {
     overlays = [ ];

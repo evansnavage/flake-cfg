@@ -1,25 +1,43 @@
 { inputs, lib, config, pkgs, ... }: {
   environment.systemPackages = with pkgs; [
+    # System
+    xdg-utils
+    nix-index
+    networkmanager
     # Meta
     nixfmt
+    nix-search
     # WM
     hyprland
     xwayland
+    rofi
+    nwg-look
+    waybar
+    wttrbar
+    hyprpaper
+    dunst
     # Basic
     alacritty
     vscode-fhs
     git
     firefox
     btop
+    nvtopPackages.nvidia
     # Shell
+    fzf
+    zoxide
     fish
-    fishPlugins.z
-    fishPlugins.tide
     fishPlugins.sponge
     fishPlugins.transient-fish
     fishPlugins.puffer
     fishPlugins.plugin-sudope
     fishPlugins.pisces
+    fishPlugins.tide
+    # Theme
+    orchis-theme
+    tela-circle-icon-theme
+    # Hardware
+    vulkan-tools
   ];
   fonts.packages = with pkgs; [
     noto-fonts-emoji
@@ -29,15 +47,11 @@
     nerd-fonts.agave
   ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
-  # Enable Fish on Login; Avoid problems with Fish as Login Shell
-  programs.bash = {
-    initExtra = ''
-      if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
-      then
-        shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
-        exec ${pkgs.fish}/bin/fish $LOGIN_OPTION
-      fi
-    '';
-  };
-
+  programs.fish.enable = true;
+  users.defaultUserShell = pkgs.fish;
+  programs.command-not-found.enable = false;
+  programs.bash.interactiveShellInit = ''
+    source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh
+  '';
+  networking.networkmanager.enable = true;
 }
