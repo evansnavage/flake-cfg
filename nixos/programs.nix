@@ -4,5 +4,6 @@
     steam
     spotifyd
     spotify-player
+    kdePackages.kdeconnect-kde
   ];
 }
