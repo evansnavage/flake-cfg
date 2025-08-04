@@ -5,5 +5,9 @@
     spotifyd
     spotify-player
     kdePackages.kdeconnect-kde
+    gimp
+    grim
+    slurp
+    wl-clipboard
   ];
 }
