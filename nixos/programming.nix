@@ -9,5 +9,7 @@
     maven
     # Rust
     rustup
+    # Go
+    go
   ];
 }

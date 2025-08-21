@@ -2,12 +2,18 @@
   environment.systemPackages = with pkgs; [
     vesktop
     steam
-    spotifyd
-    spotify-player
+    spotify
     kdePackages.kdeconnect-kde
     gimp
     grim
     slurp
     wl-clipboard
+    obsidian
+    wireplumber
+    xdg-desktop-portal-wlr
+    kdePackages.xwaylandvideobridge
+    prismlauncher
+    via
+    obs-studio
   ];
 }

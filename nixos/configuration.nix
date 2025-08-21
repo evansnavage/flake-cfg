@@ -5,6 +5,7 @@
     ./programming.nix
     ./programs.nix
     ./audio.nix
+    ./printing.nix
   ];
 
   nixpkgs = {
