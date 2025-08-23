@@ -1,6 +1,7 @@
 { inputs, lib, config, pkgs, ... }: {
   services.printing = {
     enable = true;
-    drivers = with pkgs; [ cups-filters cups-browsed ];
+    logLevel = "debug";
+    drivers = with pkgs; [ hplip hplipWithPlugin cups-filters cups-browsed ];
   };
 }
