@@ -38,6 +38,9 @@
     tela-circle-icon-theme
     # Hardware
     vulkan-tools
+    # Compression
+    p7zip
+    unrar
   ];
   fonts.packages = with pkgs; [
     noto-fonts-emoji
